@@ -3,7 +3,7 @@ const { GEMINI_BASE, GEMINI_MODEL, API_KEY } = require('../config/ai');
 
 const askGemini = async (prompt) => {
     console.log(API_KEY)
-    const url = `${GEMINI_BASE}/models/${GEMINI_MODEL}:generateContent?key=AIzaSyBHHfdAgfcFmSlz78LghVNQ4jU8B-do-_c`;
+    const url = `${GEMINI_BASE}/models/${GEMINI_MODEL}:generateContent?key=${process.env.GEMINI_API_KEY}`;
     const body = {
         contents: [
             {parts : [{ text: prompt }]}
